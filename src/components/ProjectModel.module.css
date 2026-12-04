@@ -1,0 +1,176 @@
+.model {
+  border: 1px solid #383a33;
+  background: #161815;
+  color: #f2eee5;
+}
+
+.topBar, .controls {
+  padding: clamp(0.9rem, 3vw, 1.6rem);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+}
+
+.annotation, .instructions, .status {
+  margin: 0;
+}
+
+.annotation, .viewLabel {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.instructions, .status, .viewLabel {
+  color: #bcbbae;
+  line-height: 1.5;
+}
+
+.instructions {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.viewport {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  min-height: 17rem;
+  max-height: 36rem;
+  overflow: hidden;
+  border-block: 1px solid #383a33;
+  background-color: #20231e;
+  background-image: linear-gradient(#73766821 1px, transparent 1px), linear-gradient(90deg, #73766821 1px, transparent 1px), radial-gradient(ellipse at 50% 55%, #3a3d33, #161815);
+  background-size: 2rem 2rem, 2rem 2rem, 100% 100%;
+  background-position: center;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.viewport[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.diagram {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .face { animation: revealFace 240ms ease-out both; }
+
+  @keyframes revealFace {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+.viewLabel {
+  position: absolute;
+  bottom: 0.8rem;
+  left: clamp(0.9rem, 3vw, 1.6rem);
+  pointer-events: none;
+}
+
+.empty {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  margin-inline: 1rem;
+  text-align: center;
+  background: #161815;
+  pointer-events: none;
+}
+
+.viewControls, .slider {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.slider {
+  gap: 0.65rem 1rem;
+  margin-top: 1.15rem;
+}
+
+.slider input {
+  flex: 1 1 7rem;
+  min-width: 5rem;
+  accent-color: #c7c8aa;
+  cursor: pointer;
+  min-height: 2rem;
+}
+
+.slider label, .slider output {
+  font-size: 0.9rem;
+}
+
+.slider output {
+  color: #bcbbae;
+  min-width: 7rem;
+  text-align: right;
+}
+
+.model button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.42rem 0.76rem;
+  border: 1px solid #57594f;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.model button:hover, .model button[aria-pressed='true'] {
+  background: #35382d;
+  border-color: #989b85;
+}
+
+.model .activate {
+  background: #f2eee5;
+  border-color: #f2eee5;
+  color: #171913;
+  font-weight: 650;
+}
+
+.model .activate:hover {
+  background: #d8dac1;
+  border-color: #d8dac1;
+}
+
+.model button:disabled, .model button[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.model :is(button, input):focus-visible {
+  outline: 2px solid #f2eee5;
+  outline-offset: 3px;
+}
+
+.status {
+  padding: 0 clamp(0.9rem, 3vw, 1.6rem) clamp(0.9rem, 3vw, 1.6rem);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 540px) {
+  .viewport {
+    aspect-ratio: 4 / 3;
+  }
+}

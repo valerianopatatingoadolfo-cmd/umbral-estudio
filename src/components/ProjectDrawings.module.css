@@ -1,0 +1,219 @@
+.viewer {
+  border: 1px solid #3e4138;
+  background: #171a16;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: .75rem;
+  border-bottom: 1px solid #3e4138;
+}
+
+.tabs button,
+.levels button,
+.enlarge,
+.toolbar button,
+.zoomTools button {
+  min-height: 44px;
+  padding: .55rem .9rem;
+  border: 1px solid #53564b;
+  background: transparent;
+  color: #f2eee5;
+  cursor: pointer;
+  font-size: .875rem;
+  line-height: 1.4;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.tabs button:hover,
+.levels button:hover,
+.enlarge:hover,
+.toolbar button:hover,
+.zoomTools button:not(:disabled):hover {
+  background: #33382e;
+  border-color: #b4b49f;
+}
+
+.tabs button[aria-selected="true"],
+.levels button[aria-pressed="true"] {
+  background: #deddd0;
+  color: #171a16;
+  border-color: #deddd0;
+}
+
+.viewer button:focus-visible,
+.zoomViewport:focus-visible {
+  outline: 2px solid #e7d19a;
+  outline-offset: 3px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, .48fr);
+}
+
+.sheet {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 2rem);
+  background: #191c18;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  max-width: 31rem;
+  height: auto;
+  font-family: ui-monospace, monospace;
+}
+
+.detailDiagram {
+  max-width: 44rem;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  border-left: 1px solid #3e4138;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #c5c5b7;
+}
+
+.info h3,
+.toolbar h3 {
+  color: #f2eee5;
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  line-height: 1.12;
+}
+
+.label {
+  color: #b4b49f;
+  font: .8rem/1.4 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.levels {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+
+.legend {
+  display: grid;
+  gap: .55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .875rem;
+}
+
+.legend span {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: #111310;
+  flex: none;
+}
+
+.routeKey,
+.dialogNote {
+  color: #c5c5b7;
+  font-size: .875rem;
+}
+
+.enlarge {
+  margin-top: auto;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 55rem);
+  max-width: none;
+  max-height: 92dvh;
+  padding: clamp(.75rem, 3vw, 1.6rem);
+  background: #171a16;
+  color: #f2eee5;
+  border: 1px solid #b4b49f;
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(3 5 3 / 86%);
+}
+
+.toolbar,
+.zoomTools {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  justify-content: space-between;
+}
+
+.zoomTools {
+  justify-content: flex-end;
+  margin-block: .6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.zoomTools button {
+  min-width: 44px;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.zoomTools button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.zoomViewport {
+  max-height: 62dvh;
+  min-height: min(60vw, 16rem);
+  overflow: auto;
+  background: #191c18;
+  border: 1px solid #3e4138;
+}
+
+.zoomViewport .diagram {
+  max-width: none;
+}
+
+.dialogNote {
+  margin-top: .75rem;
+}
+
+@media (max-width: 48rem) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .info {
+    border-left: 0;
+    border-top: 1px solid #3e4138;
+  }
+
+  .tabs button {
+    padding-inline: .6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer button {
+    transition: none;
+  }
+}
